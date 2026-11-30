@@ -1,5 +1,5 @@
 ---
-name: shape
+name: pixelite-shape
 description: Discuss an idea from a Markdown file, one question at a time, and write docs/shape-notes.md before any PRD or code.
 argument-hint: <path-to-idea.md>
 disable-model-invocation: true
