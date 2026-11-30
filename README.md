@@ -40,7 +40,12 @@ cp templates/AGENTS.md templates/CLAUDE.md /path/to/project/
 
 # global skill: symlink instead of copying
 ln -s "$PWD/skills/<name>" ~/.claude/skills/<name>
+
+# or install it from GitHub, no clone needed
+npx skills add grzeg/armory.ai --skill pixelite-shape -g -a claude-code
 ```
+
+Use one of the two per skill. More `npx` commands: [`skills/README.md`](skills/README.md#install-with-npx).
 
 ## Rules of the armory
 
