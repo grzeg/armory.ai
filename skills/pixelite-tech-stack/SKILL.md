@@ -1,0 +1,127 @@
+---
+name: pixelite-tech-stack
+description: Choose the tech stack for a new project from docs/prd.md, one decision at a time, and write docs/tech-stack.md with the reason and rejected alternative for each choice.
+argument-hint: "[path-to-prd.md]"
+disable-model-invocation: true
+---
+
+# Tech stack
+
+Choose the smallest stack that meets the PRD and that the user can build and maintain. The result records each choice and why it was made. It is not an architecture, a data model, a roadmap or code.
+
+PRD: $ARGUMENTS (default when empty: `docs/prd.md`)
+
+## Rules
+
+- Do not write code, scaffold, install packages or create accounts. The only file you write is `docs/tech-stack.md`. Leave the PRD as it is.
+- Every choice answers a need: a requirement, business rule, constraint or risk from the PRD, or something the user told you. A layer that nothing needs is left out, not filled with a default.
+- Prefer fewer parts, and tools the user already knows. A new tool has to earn its place, because the user pays for learning and running it.
+- You recommend, the user decides. Record only choices the user confirmed.
+- Talk in the user's language. Write the file in the language of the PRD, and keep the headings and field labels from the template in English.
+
+## 1. Read the PRD
+
+- File not found: say so, suggest running `/pixelite-prd` first, and stop.
+- PRD status is `Draft`: list the blocking questions, say which of them could change the stack, and ask whether to continue or settle them first.
+- If `docs/tech-stack.md` already exists, read it and ask whether to update it or start over. Never overwrite it without that answer. When updating, keep existing TS numbers, give new choices the next free number and do not reuse removed ones.
+- If the repository already contains an application, say what stack you found and ask whether it is fixed. A fixed choice goes into the file as a constraint and is not discussed again.
+
+## 2. Find what drives the choice
+
+List the PRD items that rule options in or out, with their numbers: target devices, offline use, real-time updates, login and permissions, stored data and its sensitivity, files, payments, outside services, expected load. Leave out items that any stack would meet.
+
+Then ask about what the PRD does not say and the choice depends on. One question per message, only those that matter here:
+
+- which technologies the user knows well, and whether learning a new one is a goal of the project
+- who builds and maintains it
+- the monthly budget for hosting and services
+- required or forbidden providers, and where data must be stored
+
+"I don't know" is a valid answer. Record it as an open question and move on.
+
+## 3. Decide, one layer per message
+
+Go in this order, because later layers depend on earlier ones. Skip layers without a driver.
+
+1. Platform (web, mobile, desktop, CLI) and rendering
+2. Language and framework
+3. Data storage
+4. Login and permissions
+5. Outside services (payments, email, files, AI)
+6. Hosting and deployment
+7. Checks: types, lint, tests, CI. Every project needs these, so that mistakes show up early.
+
+For each layer give your recommendation, the driver behind it, one realistic alternative, and what the user gives up by not taking it. Merge layers when one tool covers them.
+
+Before you recommend a tool, check its current state in official documentation or the package registry, because your own knowledge may be out of date: the current stable version, whether it is maintained, whether it works with the choices already made, and its price or free tier limits when cost matters. Keep product details and personal data out of search queries. If you cannot check something, say so and mark it `unverified`.
+
+While deciding:
+
+- When the user picks something that conflicts with a driver, say so once and name the requirement. The user decides, and the conflict goes to Risks.
+- When a requirement makes the stack much more complex or expensive, say what it costs and what would be simpler without it. If the user wants to change the requirement, note it under PRD changes needed and suggest updating the PRD with `/pixelite-prd`. Do not change it yourself.
+- If the user wants to stop, go to step 4 and list the undecided layers as open questions.
+
+## 4. Write the file
+
+Write `docs/tech-stack.md` from this template, creating `docs/` if needed. Write "None" in an empty section.
+
+Status is `Draft` while an open question or a needed PRD change could alter a choice. Otherwise it is `Ready`.
+
+```markdown
+# Tech stack: <product name>
+
+Status: <Draft | Ready>
+
+Source: <path to the PRD>
+
+Date: <YYYY-MM-DD>
+
+## Drivers
+
+- <need>: <FR, BR or PRD section, or "user"> → <what it rules in or out>
+
+## Choices
+
+### TS-1: <layer>
+
+Choice: <tool and major version>
+
+Why: <driver>
+
+Rejected: <alternative>: <reason>
+
+Checked: <source link and date, or "unverified">
+
+## Not needed
+
+- <layer or tool a reader would expect>: <why the MVP works without it>
+
+## Constraints
+
+## Costs
+
+- <service>: <price or free tier limit, and what happens above it>
+
+## Risks
+
+- <risk>: <smallest experiment that would confirm or remove it>
+
+## PRD changes needed
+
+## Open questions
+
+- TQ-1: <question>: <why it matters, and which TS it could change>
+```
+
+## 5. Check and finish
+
+Read the file back and fix what fails:
+
+- Every driver is met by a choice or listed in Risks.
+- Every choice was confirmed by the user and has a driver. For checks, catching mistakes early is enough.
+- The choices work together, and each one is checked or marked `unverified`.
+- Every technical constraint from the PRD is respected or the conflict is in Risks.
+
+If a fix needs a decision, ask the user instead of choosing.
+
+Finish with the file path, the status and the open questions. When the status is `Ready`, say that the next step is `/pixelite-roadmap`. Do not start it.
