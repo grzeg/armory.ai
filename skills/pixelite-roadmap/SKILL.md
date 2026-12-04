@@ -14,20 +14,22 @@ Inputs: `docs/prd.md` and `docs/tech-stack.md`
 
 - Do not write code, create project files or split slices into tasks. The only file you write is `docs/roadmap.md`. Leave the PRD and the tech stack as they are.
 - The scope is the PRD. Do not add features, and do not schedule non-goals.
+- Never put anything online yourself: no tunnel, no deployment, no installed tool. A client demo is only offered, and recorded after the user agrees.
 - No dates, estimates or effort points. The order and the done conditions carry the plan.
 - Refer to requirements, rules and choices by number (FR-1, BR-1, TS-1) instead of copying their text, so that the files cannot drift apart.
-- Talk in the user's language. Write the file in the language of the PRD, and keep the headings and field labels from the template in English.
+- Talk in the user's language. Write the file in English, whatever the language of the PRD or the conversation. Text the product shows to its users, and quotes of it, stay in the product's language.
 
 ## 1. Read the inputs
 
 - One of the files is missing: say which, suggest `/pixelite-prd` or `/pixelite-tech-stack`, and stop.
 - One of them is `Draft`, or the tech stack lists PRD changes needed: name the open items and the requirements they touch, and ask whether to continue or settle them first.
 - The tech stack refers to a requirement the PRD no longer has, or a new requirement needs something no choice covers: say so and ask whether to update the tech stack first.
+- The tech stack has no Conventions section: say so and ask whether to update it with `/pixelite-tech-stack` first or continue without.
 - If `docs/roadmap.md` already exists, read it and ask whether to update it or start over. Never overwrite it without that answer. When updating, keep existing slice numbers and statuses, give new slices the next free number and do not reuse removed ones. If a requirement in a `done` slice changed, put the change in a new slice instead of rewriting history.
 
 ## 2. Draft the slices
 
-**Foundation (S-1)** is the thinnest version of the product that runs end to end on the chosen stack: the project set up, the checks working, and one trivial screen or response deployed where the stack says. It contains only what the next slice needs. Login, a full database schema or a component library come with the first slice that uses them.
+**Foundation (S-1)** is the thinnest version of the product that runs end to end on the chosen stack: the project set up, the checks working, and one trivial screen or response deployed where the stack says. It also puts the Conventions from the tech stack to work: they are written in `AGENTS.md`, the local checks run, and the required checks run in CI. Making them required on the main branch is a repository setting that the user changes, or approves first. Apart from that, it contains only what the next slice needs. Login, a full database schema or a component library come with the first slice that uses them.
 
 **Every other slice is vertical**: it goes through all the layers it needs and ends with something the user can do or see. "Database" or "all forms" is not a slice, because nobody can check its value until other parts exist.
 
@@ -48,6 +50,31 @@ Show the whole draft in one message: for each slice its number, the one-sentence
 Then ask about what is still unclear, one question per message, with your recommended answer and one sentence why. "I don't know" is a valid answer. Record it as an open question.
 
 If the user's change breaks a dependency, say which one and what would have to move. If the user wants to cut or add scope, suggest updating the PRD with `/pixelite-prd` first, because the roadmap follows it.
+
+### Client demo
+
+Offer a demo for the client after the first slice that leaves something the product owner can click through and be shown, while the app is not yet on production hosting by then. When updating a roadmap, a `done` slice that meets this counts too. Put the offer in its own message after the order is agreed, and wait for the answer. A demo is not part of the scope: without a yes, leave it out.
+
+Offer these, with the cost and the work of each in one short comparison:
+
+1. **On a laptop**: show it in a meeting or over screen sharing. No cost, nothing is exposed.
+2. **Temporary tunnel**, for example Cloudflare Quick Tunnel: no account, a random address that works only while the process runs, meant for testing only. No hosting cost, but the checklist below has to pass first.
+3. **Permanent hosting** on a VPS or a PaaS: a monthly cost or a limited free plan, and the most work. It is a deployment slice of its own, not a demo. If no TS choice covers it, suggest `/pixelite-tech-stack` first.
+
+Before you recommend a tunnel tool or a hosting platform, check its current official documentation and the project documents: whether the free plan allows commercial use, and whether it can run the whole stack, such as background processes and the database. Mark what you could not check as `unverified`.
+
+Tunnel checklist:
+
+- [ ] Only the public application is exposed: never the backend, the shop admin, the database or the development mailbox.
+- [ ] Admin panels and their APIs are blocked. Watch for a CMS built into the application that lets a stranger create the first account.
+- [ ] A production build is served, not the development server.
+- [ ] The blocks also hold for address variants: language prefix, upper case, percent-encoding, double slash.
+- [ ] The image optimizer refuses addresses from the local network.
+- [ ] Payments use test keys only, and the repository holds no secrets.
+- [ ] Checked through the public address: blocked paths return 404, and the client's main path works.
+- [ ] The project owner has been told that the link is public, what unfinished parts the client will see, and how to turn the tunnel off.
+
+Installing the tunnel tool is left to the user, or done only after they approve it.
 
 ## 4. Write the file
 
@@ -77,6 +104,9 @@ Blocked by: <Q or TQ numbers; omit the line when nothing blocks it>
 Done when:
 
 - [ ] <check with a clear pass or fail>
+- [ ] `AGENTS.md` states the conventions from the tech stack
+- [ ] The local checks run at the agreed moments
+- [ ] A pull request cannot be merged while a required check fails
 
 ### S-2: <short name>
 
@@ -94,6 +124,18 @@ Done when:
 
 - [ ] <FR number>: all acceptance criteria pass, or the ones this slice covers
 - [ ] <check the PRD does not have, such as a risk experiment>
+
+## Client demos
+
+### D-1: after S-<number>
+
+Status: <todo | done>
+
+Option: <laptop | temporary tunnel>
+
+Done when:
+
+- [ ] <laptop: what the owner is shown; tunnel: every item of the tunnel checklist, copied in full>
 
 ## Order rationale
 
@@ -116,6 +158,7 @@ Read the file back and fix what fails:
 - Every constraint that can be tested (device, offline use, privacy) is in the Done when of the first slice where it can fail. Constraints have no acceptance criteria of their own, so they are easy to lose.
 - Every business rule is in the slice that first needs it, and every TS choice is in the slice that first uses it.
 - Dependencies point only to earlier slices.
+- Every client demo was approved by the user, and a tunnel demo carries the whole tunnel checklist.
 - Every slice after S-1 ends with something the user can do or see, or with the result of a risk experiment.
 - When all slices are done, the whole main flow works and the success criteria from the PRD can be checked.
 
