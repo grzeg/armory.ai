@@ -17,7 +17,7 @@ Inputs: `docs/prd.md` and `docs/tech-stack.md`
 - Never put anything online yourself: no tunnel, no deployment, no installed tool. A client demo is only offered, and recorded after the user agrees.
 - No dates, estimates or effort points. The order and the done conditions carry the plan.
 - Refer to requirements, rules and choices by number (FR-1, BR-1, TS-1) instead of copying their text, so that the files cannot drift apart.
-- Talk in the user's language. Write the file in the language of the PRD, and keep the headings and field labels from the template in English.
+- Talk in the user's language. Write the file in English, whatever the language of the PRD or the conversation. Text the product shows to its users, and quotes of it, stay in the product's language.
 
 ## 1. Read the inputs
 

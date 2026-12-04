@@ -17,7 +17,7 @@ PRD: $ARGUMENTS (default when empty: `docs/prd.md`)
 - Every choice answers a need: a requirement, business rule, constraint or risk from the PRD, or something the user told you. A layer that nothing needs is left out, not filled with a default.
 - Prefer fewer parts, and tools the user already knows. A new tool has to earn its place, because the user pays for learning and running it.
 - You recommend, the user decides. Record only choices the user confirmed.
-- Talk in the user's language. Write the file in the language of the PRD, and keep the headings and field labels from the template in English.
+- Talk in the user's language. Write the file in English, whatever the language of the PRD or the conversation. Text the product shows to its users, and quotes of it, stay in the product's language.
 
 ## 1. Read the PRD
 
