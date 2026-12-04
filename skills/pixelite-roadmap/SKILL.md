@@ -14,6 +14,7 @@ Inputs: `docs/prd.md` and `docs/tech-stack.md`
 
 - Do not write code, create project files or split slices into tasks. The only file you write is `docs/roadmap.md`. Leave the PRD and the tech stack as they are.
 - The scope is the PRD. Do not add features, and do not schedule non-goals.
+- Never put anything online yourself: no tunnel, no deployment, no installed tool. A client demo is only offered, and recorded after the user agrees.
 - No dates, estimates or effort points. The order and the done conditions carry the plan.
 - Refer to requirements, rules and choices by number (FR-1, BR-1, TS-1) instead of copying their text, so that the files cannot drift apart.
 - Talk in the user's language. Write the file in the language of the PRD, and keep the headings and field labels from the template in English.
@@ -48,6 +49,31 @@ Show the whole draft in one message: for each slice its number, the one-sentence
 Then ask about what is still unclear, one question per message, with your recommended answer and one sentence why. "I don't know" is a valid answer. Record it as an open question.
 
 If the user's change breaks a dependency, say which one and what would have to move. If the user wants to cut or add scope, suggest updating the PRD with `/pixelite-prd` first, because the roadmap follows it.
+
+### Client demo
+
+Offer a demo for the client after the first slice that leaves something the product owner can click through and be shown, while the app is not yet on production hosting by then. When updating a roadmap, a `done` slice that meets this counts too. Put the offer in its own message after the order is agreed, and wait for the answer. A demo is not part of the scope: without a yes, leave it out.
+
+Offer these, with the cost and the work of each in one short comparison:
+
+1. **On a laptop**: show it in a meeting or over screen sharing. No cost, nothing is exposed.
+2. **Temporary tunnel**, for example Cloudflare Quick Tunnel: no account, a random address that works only while the process runs, meant for testing only. No hosting cost, but the checklist below has to pass first.
+3. **Permanent hosting** on a VPS or a PaaS: a monthly cost or a limited free plan, and the most work. It is a deployment slice of its own, not a demo. If no TS choice covers it, suggest `/pixelite-tech-stack` first.
+
+Before you recommend a tunnel tool or a hosting platform, check its current official documentation and the project documents: whether the free plan allows commercial use, and whether it can run the whole stack, such as background processes and the database. Mark what you could not check as `unverified`.
+
+Tunnel checklist:
+
+- [ ] Only the public application is exposed: never the backend, the shop admin, the database or the development mailbox.
+- [ ] Admin panels and their APIs are blocked. Watch for a CMS built into the application that lets a stranger create the first account.
+- [ ] A production build is served, not the development server.
+- [ ] The blocks also hold for address variants: language prefix, upper case, percent-encoding, double slash.
+- [ ] The image optimizer refuses addresses from the local network.
+- [ ] Payments use test keys only, and the repository holds no secrets.
+- [ ] Checked through the public address: blocked paths return 404, and the client's main path works.
+- [ ] The project owner has been told that the link is public, what unfinished parts the client will see, and how to turn the tunnel off.
+
+Installing the tunnel tool is left to the user, or done only after they approve it.
 
 ## 4. Write the file
 
@@ -95,6 +121,18 @@ Done when:
 - [ ] <FR number>: all acceptance criteria pass, or the ones this slice covers
 - [ ] <check the PRD does not have, such as a risk experiment>
 
+## Client demos
+
+### D-1: after S-<number>
+
+Status: <todo | done>
+
+Option: <laptop | temporary tunnel>
+
+Done when:
+
+- [ ] <laptop: what the owner is shown; tunnel: every item of the tunnel checklist, copied in full>
+
 ## Order rationale
 
 - <decision>: <why this order>
@@ -116,6 +154,7 @@ Read the file back and fix what fails:
 - Every constraint that can be tested (device, offline use, privacy) is in the Done when of the first slice where it can fail. Constraints have no acceptance criteria of their own, so they are easy to lose.
 - Every business rule is in the slice that first needs it, and every TS choice is in the slice that first uses it.
 - Dependencies point only to earlier slices.
+- Every client demo was approved by the user, and a tunnel demo carries the whole tunnel checklist.
 - Every slice after S-1 ends with something the user can do or see, or with the result of a risk experiment.
 - When all slices are done, the whole main flow works and the success criteria from the PRD can be checked.
 
