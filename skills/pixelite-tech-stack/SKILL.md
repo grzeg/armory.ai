@@ -49,11 +49,20 @@ Go in this order, because later layers depend on earlier ones. Skip layers witho
 4. Login and permissions
 5. Outside services (payments, email, files, AI)
 6. Hosting and deployment
-7. Checks: types, lint, tests, CI. Every project needs these, so that mistakes show up early.
+7. Checks and conventions: types, lint, formatting, tests, CI, and how changes get in. Every project needs these, so that mistakes show up early.
 
 For each layer give your recommendation, the driver behind it, one realistic alternative, and what the user gives up by not taking it. Merge layers when one tool covers them.
 
 Before you recommend a tool, check its current state in official documentation or the package registry, because your own knowledge may be out of date: the current stable version, whether it is maintained, whether it works with the choices already made, and its price or free tier limits when cost matters. Keep product details and personal data out of search queries. If you cannot check something, say so and mark it `unverified`.
+
+For layer 7, after the tools, settle the conventions before any code exists. Propose them all in one message, so the user can accept them with one answer or change single lines:
+
+- Branch names. Default: `<type>/<short-description>`, with the same types as commits.
+- Commit messages. Default: Conventional Commits, subject in English, imperative mood.
+- When each check runs. Default: the formatter on save; the formatter and the linter on changed files before a commit; the commit message check on commit; the type check before a push.
+- Checks a pull request must pass before merge. Default: formatting, lint, types, tests and build.
+
+Leave out what the stack has no use for. The tools that run hooks and check commit messages are choices like any other.
 
 While deciding:
 
@@ -92,6 +101,13 @@ Rejected: <alternative>: <reason>
 
 Checked: <source link and date, or "unverified">
 
+## Conventions
+
+- Branches: <name pattern>
+- Commits: <message format>
+- Local checks: <which check runs on save, before commit, on commit, before push>
+- Required for merge: <checks that must pass on a pull request>
+
 ## Not needed
 
 - <layer or tool a reader would expect>: <why the MVP works without it>
@@ -118,6 +134,7 @@ Checked: <source link and date, or "unverified">
 Read the file back and fix what fails:
 
 - Every driver is met by a choice or listed in Risks.
+- The user confirmed every line under Conventions, or it is an open question.
 - Every choice was confirmed by the user and has a driver. For checks, catching mistakes early is enough.
 - The choices work together, and each one is checked or marked `unverified`.
 - Every technical constraint from the PRD is respected or the conflict is in Risks.

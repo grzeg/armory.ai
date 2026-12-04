@@ -24,11 +24,12 @@ Inputs: `docs/prd.md` and `docs/tech-stack.md`
 - One of the files is missing: say which, suggest `/pixelite-prd` or `/pixelite-tech-stack`, and stop.
 - One of them is `Draft`, or the tech stack lists PRD changes needed: name the open items and the requirements they touch, and ask whether to continue or settle them first.
 - The tech stack refers to a requirement the PRD no longer has, or a new requirement needs something no choice covers: say so and ask whether to update the tech stack first.
+- The tech stack has no Conventions section: say so and ask whether to update it with `/pixelite-tech-stack` first or continue without.
 - If `docs/roadmap.md` already exists, read it and ask whether to update it or start over. Never overwrite it without that answer. When updating, keep existing slice numbers and statuses, give new slices the next free number and do not reuse removed ones. If a requirement in a `done` slice changed, put the change in a new slice instead of rewriting history.
 
 ## 2. Draft the slices
 
-**Foundation (S-1)** is the thinnest version of the product that runs end to end on the chosen stack: the project set up, the checks working, and one trivial screen or response deployed where the stack says. It contains only what the next slice needs. Login, a full database schema or a component library come with the first slice that uses them.
+**Foundation (S-1)** is the thinnest version of the product that runs end to end on the chosen stack: the project set up, the checks working, and one trivial screen or response deployed where the stack says. It also puts the Conventions from the tech stack to work: they are written in `AGENTS.md`, the local checks run, and the required checks run in CI. Making them required on the main branch is a repository setting that the user changes, or approves first. Apart from that, it contains only what the next slice needs. Login, a full database schema or a component library come with the first slice that uses them.
 
 **Every other slice is vertical**: it goes through all the layers it needs and ends with something the user can do or see. "Database" or "all forms" is not a slice, because nobody can check its value until other parts exist.
 
@@ -103,6 +104,9 @@ Blocked by: <Q or TQ numbers; omit the line when nothing blocks it>
 Done when:
 
 - [ ] <check with a clear pass or fail>
+- [ ] `AGENTS.md` states the conventions from the tech stack
+- [ ] The local checks run at the agreed moments
+- [ ] A pull request cannot be merged while a required check fails
 
 ### S-2: <short name>
 
