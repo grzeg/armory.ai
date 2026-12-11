@@ -59,6 +59,7 @@ Use one of the two per skill. More `npx` commands: [`skills/README.md`](skills/R
 | `write-tests` | Add tests in the project's own style |
 | `new-component` | Add a UI component following the project's pattern |
 | `pr-review` | Review a PR or diff, report in the terminal |
+| `git-conventions` | Name branches, write commits, open PRs with a proper title and description |
 
 New project, in this order:
 
