@@ -104,7 +104,7 @@ Blocked by: <Q or TQ numbers; omit the line when nothing blocks it>
 Done when:
 
 - [ ] <check with a clear pass or fail>
-- [ ] `AGENTS.md` states the conventions from the tech stack
+- [ ] `AGENTS.md` states the conventions from the tech stack: branches, commits, pull requests, code and language
 - [ ] The local checks run at the agreed moments
 - [ ] A pull request cannot be merged while a required check fails
 

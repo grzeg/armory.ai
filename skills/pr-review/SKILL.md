@@ -1,6 +1,6 @@
 ---
 name: pr-review
-description: Review a frontend PR or the current diff (React/TypeScript) for logic bugs, React and performance issues, accessibility, tests and types. Use when asked to review a PR, branch, diff or changed files. Reports in the terminal; never posts to GitHub.
+description: Review a frontend PR or the current diff (React/TypeScript) for logic bugs, React and performance issues, accessibility, tests, types and project conventions. Use when asked to review a PR, branch, diff or changed files. Reports in the terminal; never posts to GitHub.
 ---
 
 # PR review (React / TypeScript)
@@ -34,6 +34,8 @@ Check, in this order:
 4. **Accessibility**: semantic HTML, keyboard support, focus, labels, contrast, ARIA misuse.
 5. **Security**: XSS, `dangerouslySetInnerHTML`, secrets in client code, unvalidated input.
 6. **Tests and types**: new logic without a test, tests that assert nothing, `any`, unsafe `as`, `@ts-ignore`.
+
+7. **Conventions**: compare the change with the Conventions in `AGENTS.md`: branch name, commit messages, PR title and description, naming, folder structure, imports. Report only deviations from the written rules, as **nit**, or **important** when the same deviation repeats. If `AGENTS.md` has no conventions, say so once.
 
 Only report what you can point to in the diff. If unsure, say what you could not verify instead of asserting.
 

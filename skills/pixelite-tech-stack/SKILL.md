@@ -58,9 +58,14 @@ Before you recommend a tool, check its current state in official documentation o
 For layer 7, after the tools, settle the conventions before any code exists. Propose them all in one message, so the user can accept them with one answer or change single lines:
 
 - Branch names. Default: `<type>/<short-description>`, with the same types as commits.
-- Commit messages. Default: Conventional Commits, subject in English, imperative mood.
+- Commit messages. Default: Conventional Commits, subject in English, imperative mood, with the list of allowed types and whether a scope is used (`feat(auth):`) and which scopes.
+- Pull requests. Default: the title follows the commit format, the description has a short template (what and why, how to test, screenshots when the UI changes), one concern per pull request, and the merge method (squash keeps the title as the commit).
+- Code. Propose rules for what the formatter and linter cannot enforce: file and folder names, names of variables, functions, components and types, folder structure, import order, error handling, and where tests live and how they are named. Base them on the framework's own conventions.
+- Language. Default: code, comments, docs and commits in English; the user interface language follows the PRD.
 - When each check runs. Default: the formatter on save; the formatter and the linter on changed files before a commit; the commit message check on commit; the type check before a push.
 - Checks a pull request must pass before merge. Default: formatting, lint, types, tests and build.
+
+Whatever the user confirms must be written to `AGENTS.md` as rules for agents, in the same words. Do not leave conventions only in this file.
 
 Leave out what the stack has no use for. The tools that run hooks and check commit messages are choices like any other.
 
@@ -104,7 +109,10 @@ Checked: <source link and date, or "unverified">
 ## Conventions
 
 - Branches: <name pattern>
-- Commits: <message format>
+- Commits: <message format, allowed types, scopes>
+- Pull requests: <title format, description template, size, merge method>
+- Code: <naming, folder structure, imports, errors, tests>
+- Language: <code, comments, docs, UI>
 - Local checks: <which check runs on save, before commit, on commit, before push>
 - Required for merge: <checks that must pass on a pull request>
 
