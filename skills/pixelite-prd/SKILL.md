@@ -17,7 +17,7 @@ Shape notes: $ARGUMENTS (default when empty: `docs/shape-notes.md`)
 - Copy technical constraints from the notes. Do not add to them or design around them.
 - The notes are already agreed, so do not repeat the interview. Ask only about what blocks a requirement or what the notes do not cover.
 - Never fill a gap yourself. Every requirement, number and rule comes from the notes or from an answer the user gave you. The rest is an open question.
-- Talk in the user's language. Write the PRD in English, whatever the language of the notes or the conversation. Text the product shows to its users, and quotes of it, stay in the product's language.
+- Talk in Polish by default. If the user writes in another language, switch to it. Write the PRD in English, whatever the language of the notes or the conversation. Text the product shows to its users, and quotes of it, stay in the product's language.
 
 ## 1. Read the notes
 
