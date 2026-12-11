@@ -47,6 +47,36 @@ npx skills add grzeg/armory.ai --skill pixelite-shape -g -a claude-code
 
 Use one of the two per skill. More `npx` commands: [`skills/README.md`](skills/README.md#install-with-npx).
 
+## Skills
+
+| Skill | Use it to |
+| --- | --- |
+| `pixelite-shape` | Turn an idea file into `docs/shape-notes.md` |
+| `pixelite-prd` | Turn the notes into `docs/prd.md` |
+| `pixelite-tech-stack` | Choose the stack and conventions: `docs/tech-stack.md` |
+| `pixelite-roadmap` | Split the MVP into slices: `docs/roadmap.md` |
+| `pixelite-build` | Build one slice of the roadmap |
+| `write-tests` | Add tests in the project's own style |
+| `new-component` | Add a UI component following the project's pattern |
+| `pr-review` | Review a PR or diff, report in the terminal |
+| `git-conventions` | Name branches, write commits, open PRs with a proper title and description |
+
+New project, in this order:
+
+```text
+/pixelite-shape idea.md
+/pixelite-prd
+/pixelite-tech-stack
+/pixelite-roadmap
+/pixelite-build S-1
+```
+
+Each step writes one file under `docs/` and stops. Then repeat `/pixelite-build S-2`, `S-3` and so on. Use `write-tests`, `new-component` and `pr-review` whenever you need them.
+
+Agents: `code-reviewer` (read-only diff review) and `docs-verifier` (checks library claims against Context7). Link them with `ln -s "$PWD/agents/<name>.md" ~/.claude/agents/<name>.md`.
+
+Chat is in Polish by default. Files, code, comments, docs and commits are in English.
+
 ## Rules of the armory
 
 - Add an item only when it is needed a second time.
