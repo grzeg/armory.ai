@@ -17,7 +17,7 @@ PRD: $ARGUMENTS (default when empty: `docs/prd.md`)
 - Every choice answers a need: a requirement, business rule, constraint or risk from the PRD, or something the user told you. A layer that nothing needs is left out, not filled with a default.
 - Prefer fewer parts, and tools the user already knows. A new tool has to earn its place, because the user pays for learning and running it.
 - You recommend, the user decides. Record only choices the user confirmed.
-- Talk in the user's language. Write the file in English, whatever the language of the PRD or the conversation. Text the product shows to its users, and quotes of it, stay in the product's language.
+- Talk in Polish by default. If the user writes in another language, switch to it. Write the file in English, whatever the language of the PRD or the conversation. Text the product shows to its users, and quotes of it, stay in the product's language.
 
 ## 1. Read the PRD
 
@@ -58,9 +58,15 @@ Before you recommend a tool, check its current state in official documentation o
 For layer 7, after the tools, settle the conventions before any code exists. Propose them all in one message, so the user can accept them with one answer or change single lines:
 
 - Branch names. Default: `<type>/<short-description>`, with the same types as commits.
-- Commit messages. Default: Conventional Commits, subject in English, imperative mood.
+- Commit messages. Default: Conventional Commits, subject in English, imperative mood, with the list of allowed types and whether a scope is used (`feat(auth):`) and which scopes.
+- Pull requests. Default: the title follows the commit format, the description has a short template (what and why, how to test, screenshots when the UI changes), one concern per pull request, and the merge method (squash keeps the title as the commit).
+- Code. Propose rules for what the formatter and linter cannot enforce: file and folder names, names of variables, functions, components and types, folder structure, import order, error handling, and where tests live and how they are named. Base them on the framework's own conventions.
+- Language. Default: code, comments, docs and commits in English; the user interface language follows the PRD.
+- Suggested skills. Name the skills that fit this project and say when to use each, so they are used from the first day. Default: `/pixelite-build <slice>` to build a roadmap slice, `/code-review` before opening a pull request, `/simplify` after a larger change, `/security-review` before merging anything that touches login, permissions, payments, files or user input, `context7-mcp` whenever code uses a library API, and `/caveman-commit` for commit messages if the user uses it. For a frontend project add `write-tests`, `new-component` and `pr-review`. Leave out those the project has no use for, and skills that are not installed: say that they are missing and leave installing to the user.
 - When each check runs. Default: the formatter on save; the formatter and the linter on changed files before a commit; the commit message check on commit; the type check before a push.
 - Checks a pull request must pass before merge. Default: formatting, lint, types, tests and build.
+
+Whatever the user confirms must be written to `AGENTS.md` as rules for agents, in the same words. Do not leave conventions only in this file. If the user has an `AGENTS.md` template (for example `templates/AGENTS.md` in their toolkit repository), use its sections as the structure. Otherwise use the Conventions section below.
 
 Leave out what the stack has no use for. The tools that run hooks and check commit messages are choices like any other.
 
@@ -104,7 +110,11 @@ Checked: <source link and date, or "unverified">
 ## Conventions
 
 - Branches: <name pattern>
-- Commits: <message format>
+- Commits: <message format, allowed types, scopes>
+- Pull requests: <title format, description template, size, merge method>
+- Code: <naming, folder structure, imports, errors, tests>
+- Language: <code, comments, docs, UI>
+- Suggested skills: <skill: when to use it>
 - Local checks: <which check runs on save, before commit, on commit, before push>
 - Required for merge: <checks that must pass on a pull request>
 
@@ -134,7 +144,7 @@ Checked: <source link and date, or "unverified">
 Read the file back and fix what fails:
 
 - Every driver is met by a choice or listed in Risks.
-- The user confirmed every line under Conventions, or it is an open question.
+- The user confirmed every line under Conventions, including the suggested skills, or it is an open question.
 - Every choice was confirmed by the user and has a driver. For checks, catching mistakes early is enough.
 - The choices work together, and each one is checked or marked `unverified`.
 - Every technical constraint from the PRD is respected or the conflict is in Risks.

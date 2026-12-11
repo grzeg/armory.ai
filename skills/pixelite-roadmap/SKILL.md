@@ -17,7 +17,7 @@ Inputs: `docs/prd.md` and `docs/tech-stack.md`
 - Never put anything online yourself: no tunnel, no deployment, no installed tool. A client demo is only offered, and recorded after the user agrees.
 - No dates, estimates or effort points. The order and the done conditions carry the plan.
 - Refer to requirements, rules and choices by number (FR-1, BR-1, TS-1) instead of copying their text, so that the files cannot drift apart.
-- Talk in the user's language. Write the file in English, whatever the language of the PRD or the conversation. Text the product shows to its users, and quotes of it, stay in the product's language.
+- Talk in Polish by default. If the user writes in another language, switch to it. Write the file in English, whatever the language of the PRD or the conversation. Text the product shows to its users, and quotes of it, stay in the product's language.
 
 ## 1. Read the inputs
 
@@ -104,7 +104,7 @@ Blocked by: <Q or TQ numbers; omit the line when nothing blocks it>
 Done when:
 
 - [ ] <check with a clear pass or fail>
-- [ ] `AGENTS.md` states the conventions from the tech stack
+- [ ] `AGENTS.md` states the conventions from the tech stack: branches, commits, pull requests, code, language and suggested skills
 - [ ] The local checks run at the agreed moments
 - [ ] A pull request cannot be merged while a required check fails
 
@@ -164,4 +164,4 @@ Read the file back and fix what fails:
 
 If a fix needs a decision, ask the user instead of choosing.
 
-Finish with the file path, the first slice to build and the open questions that block any slice. Do not start building.
+Finish with the file path, the first slice to build and the open questions that block any slice. Name `/pixelite-build S-1` as the next step. Do not start building.
